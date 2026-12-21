@@ -33,15 +33,15 @@ class $modify(LevelCell) {
         if (level->m_practicePercent < 100) {
             return;
         }
-        
+
         auto nameLabel = m_mainLayer->getChildByID("level-name");
         auto likesLabel = m_mainLayer->getChildByID("likes-label");
         auto orbsLabel = m_mainLayer->getChildByID("orbs-label");
-        
+
         if (!nameLabel || !likesLabel) {
             return;
         }
-        
+
         auto checkmark = CCSprite::create("practice_checkmark.png"_spr);
         checkmark->setAnchorPoint({0, 0.5f});
         checkmark->setID("checkmark"_spr);
@@ -61,25 +61,25 @@ class $modify(LevelCell) {
             if (auto percentLabel = m_mainLayer->getChildByID("percentage-label")) {
                 pos.x += percentLabel->getScaledContentWidth() + 10.f;
             }
-            
+
             checkmark->setPosition(pos);
-            
+
             return;
         }
 
         checkmark->setScale(0.8f);
 
-        auto pos = nameLabel->getPosition() + CCPoint{nameLabel->getScaledContentWidth() + 10.f, -1};
+        auto rightEdge = nameLabel->boundingBox().getMaxX();
 
         if (auto completedCheckmark = m_mainLayer->getChildByID("completed-icon")) {
-            pos.x += completedCheckmark->getScaledContentWidth() + 5.f;
+            rightEdge = std::max(rightEdge, completedCheckmark->boundingBox().getMaxX());
         }
 
         if (auto percentLabel = m_mainLayer->getChildByID("percentage-label")) {
-            pos.x += percentLabel->getScaledContentWidth() + 5.f;
+            rightEdge = std::max(rightEdge, percentLabel->boundingBox().getMaxX());
         }
 
-        checkmark->setPosition(pos);
+        checkmark->setPosition({rightEdge + 5.f, nameLabel->getPositionY() - 1.f});
     }
-    
+
 };
